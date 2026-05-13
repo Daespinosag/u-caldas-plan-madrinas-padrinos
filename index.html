@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan Madrinas y Padrinos - Bienestar Universitario U. de Caldas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --azul-ucaldas: #002D72;
+            --azul-claro: #0056b3;
+            --dorado-ucaldas: #d8ba65; /* Color solicitado */
+            --gris-fondo: #f4f7f6;
+            --blanco: #ffffff;
+            --texto: #333333;
+            --gris-borde: #dddddd;
+            --dorado-insignia: #f1c40f;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif; /* 3. Aplicado Roboto */
+            margin: 0;
+            padding: 0;
+            background-color: var(--gris-fondo);
+            color: var(--texto);
+        }
+
+        /* 1 & 2. Header ajustado: Degradado dorado a blanco */
+        .top-bar-transparencia {
+            background: linear-gradient(90deg, var(--dorado-ucaldas) 0%, var(--blanco) 100%);
+            height: 40px; /* Un poco más grande */
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 5%;
+            font-size: 0.8rem; /* Un poco más grande */
+            font-weight: 700; /* Roboto Bold */
+            text-transform: uppercase;
+            color: var(--azul-ucaldas);
+        }
+
+        .top-bar-links span {
+            margin-left: 15px;
+            cursor: default;
+        }
+
+        header {
+            background-color: var(--blanco);
+            padding: 20px 5%; /* Header más grande */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo-universidad {
+            height: 75px; /* Logo más grande */
+            width: auto;
+        }
+
+        /* Menú de navegación visual más grande */
+        .main-nav {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-item {
+            font-family: 'Roboto', sans-serif; /* 3. Aplicado Roboto */
+            font-weight: 700;
+            color: var(--azul-ucaldas);
+            text-transform: uppercase;
+            font-size: 0.85rem; /* Un poco más grande */
+            cursor: default;
+            white-space: nowrap;
+        }
+
+        /* 3. Banner */
+        .hero-banner {
+            position: relative;
+            background-color: var(--azul-ucaldas);
+            height: 500px; /* Aumentado un poco para el subtítulo */
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            color: white;
+        }
+
+        .hero-image {
+            position: absolute;
+            right: 0;
+            top: 0;
+            width: 60%;
+            height: 100%;
+            background-image: linear-gradient(rgba(0,45,114,0.3), rgba(0,45,114,0.3)), 
+                              url('https://mimanizalesdelalma.com/wp-content/uploads/2024/06/Universidad-de-Caldas-en-el-Ranking-de-las-mejores-universidades-scaled.jpeg');
+            background-size: cover;
+            background-position: center;
+            clip-path: polygon(25% 0%, 100% 0%, 100% 100%, 0% 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            flex: 1;
+            padding: 0 5%;
+            max-width: 600px; /* Aumentado para el subtítulo */
+        }
+
+        .hero-content h1 {
+            font-family: 'Roboto', sans-serif; /* 3. Aplicado Roboto */
+            font-weight: 900;
+            font-size: 3.5rem;
+            margin: 0;
+            line-height: 1.1;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        /* 1. Estilo subtítulo */
+        .hero-subtitle {
+            font-size: 1.1rem;
+            margin-top: 15px;
+            font-weight: 300;
+            line-height: 1.4;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: -40px auto 50px;
+            background: var(--blanco);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 10;
+        }
+
+        .section-title {
+            text-align: center;
+            color: var(--azul-ucaldas);
+            font-family: 'Roboto', sans-serif; /* 3. Aplicado Roboto */
+            font-weight: 700;
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 60px;
+            height: 3px;
+            background: var(--azul-claro);
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .donation-flex-container {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .donation-box {
+            background: #f9f9f9;
+            border: 1px solid var(--gris-borde);
+            padding: 30px;
+            border-radius: 10px;
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 10px; font-weight: 600; color: var(--azul-ucaldas); }
+        
+        select, input[type="number"], textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            background: white;
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .method-btn {
+            padding: 12px;
+            border: 1px solid #ccc;
+            background: white;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: 0.3s;
+            font-weight: 600;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .method-btn:hover { border-color: var(--azul-ucaldas); color: var(--azul-ucaldas); }
+
+        /* 2. Estilo para el recuadro de Términos y Condiciones */
+        .terms-container {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            padding: 12px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+        }
+
+        .terms-container input {
+            cursor: pointer;
+        }
+
+        .terms-container a {
+            color: var(--azul-claro);
+            text-decoration: underline;
+        }
+
+        .btn-donar {
+            background-color: var(--azul-ucaldas);
+            color: white;
+            padding: 18px;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1.2rem;
+            margin-top: auto;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        /* 3. Estilos Muro Donadores al final */
+        .muro-donadores-final {
+            margin-top: 60px;
+            padding: 40px 20px;
+            background: #f0f2f5;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .muro-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .donador-tag {
+            background: var(--blanco);
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: var(--azul-ucaldas);
+            font-weight: 600;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        /* Insignias más grandes */
+        .insignias-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+            text-align: center;
+        }
+
+        .insignia-card {
+            padding: 30px; /* Más padding */
+            border: 1px solid var(--gris-borde);
+            border-radius: 15px;
+            transition: transform 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: white;
+        }
+
+        .insignia-card:hover { transform: translateY(-5px); box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+
+        .insignia-card img {
+            width: 100%;
+            max-width: 180px; /* Imagen más grande */
+            height: 180px;    /* Imagen más grande */
+            margin-bottom: 15px;
+            object-fit: contain;
+        }
+
+        .insignia-name {
+            font-family: 'Roboto', sans-serif; /* 3. Aplicado Roboto */
+            font-weight: 700;
+            color: var(--azul-ucaldas);
+            display: block;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            font-size: 1.1rem; /* Texto más grande */
+        }
+
+        .insignia-value {
+            font-size: 0.95rem;
+            color: #666;
+            font-weight: 600;
+        }
+
+        .accordion-item { border-bottom: 1px solid var(--gris-borde); }
+
+        .accordion-header {
+            width: 100%;
+            padding: 20px;
+            background: none;
+            border: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            text-align: left;
+            font-family: 'Roboto', sans-serif; /* 3. Aplicado Roboto */
+            font-weight: 700;
+            color: var(--azul-ucaldas);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+
+        .accordion-item.active .accordion-content { max-height: 600px; }
+
+        footer {
+            background: var(--azul-ucaldas);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        @media (max-width: 1024px) {
+            .main-nav { display: none; }
+        }
+
+        @media (max-width: 768px) {
+            .hero-image { display: none; }
+            .hero-content { text-align: center; max-width: 100%; }
+            .hero-content h1 { font-size: 2.5rem; }
+        }
+
+        /* Estilos específicos para la lista de reconocimientos */
+        .reconocimientos-lista {
+            list-style: none;
+            padding: 0;
+            max-width: 800px;
+            margin: 20px auto 40px;
+            text-align: left;
+        }
+
+        .reconocimientos-lista li {
+            padding: 10px 0;
+            border-bottom: 1px dashed var(--gris-borde);
+            display: flex;
+            align-items: center;
+        }
+
+        .reconocimientos-lista li::before {
+            content: "•";
+            color: var(--dorado-ucaldas);
+            font-weight: bold;
+            font-size: 1.5rem;
+            margin-right: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="top-bar-transparencia">
+    <div>Transparencia y acceso a información pública</div>
+    <div class="top-bar-links">
+        <span>Atención al ciudadano</span>
+        <span>Participa</span>
+        <span>Noticias</span>
+        <span>Español ▼</span>
+    </div>
+</div>
+
+<header>
+    <div class="logo-container">
+        <img src="https://www.ucaldas.edu.co/portal/wp-content/uploads/2023/11/Logo_horizontal_oscuroU-2023.png.webp" alt="Universidad de Caldas" class="logo-universidad">
+    </div>
+    <nav class="main-nav">
+        <span class="nav-item">Aspirantes</span>
+        <span class="nav-item">Estudiantes</span>
+        <span class="nav-item">Institucional</span>
+        <span class="nav-item">Oferta Académica</span>
+        <span class="nav-item">Investigación</span>
+        <span class="nav-item">Proyección</span>
+    </nav>
+</header>
+
+<section class="hero-banner">
+    <div class="hero-content">
+        <h1>Plan Madrinas y Padrinos</h1>
+        <p class="hero-subtitle">Te presentamos oportunidades de donación para fortalecer programas y proyectos de la Oficina de Bienestar Universitario con impacto directo a nuestros estudiantes.</p>
+    </div>
+    <div class="hero-image"></div>
+</section>
+
+<div class="container">
+    <div class="donation-flex-container">
+        <div class="donation-box">
+            <h2 class="section-title">Haz tu donación</h2>
+            <div class="form-group">
+                <label for="destino">Destino de tu aporte</label>
+                <select id="destino">
+                    <option>Seleccionar línea de apoyo...</option>
+                    <option>Apoyo socioeconómico estudiantil</option>
+                    <option>Promoción de la salud mental y convivencia</option>
+                    <option>Mejoramiento de infraestructura (Residencias)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Método de pago</label>
+                <div class="payment-methods">
+                    <button class="method-btn">PSE</button>
+                    <button class="method-btn">Descuento de nómina</button>
+                    <button class="method-btn">Transferencia</button>
+                </div>
+            </div>
+
+            <div class="terms-container">
+                <input type="checkbox" id="acepto-terminos">
+                <label for="acepto-terminos" style="margin-bottom: 0; font-size: 0.85rem; color: #555;">
+                    Acepto <a href="https://drive.google.com/file/d/1zSI3TLn5Z0HnnZUzruD5hr0VuYTakUz8/view?usp=sharing" target="_blank">términos y condiciones de donación</a>
+                </label>
+            </div>
+
+            <button class="btn-donar">DONAR AHORA</button>
+        </div>
+
+        <div class="donation-box" style="border-left: 4px solid var(--azul-claro);">
+            <h2 class="section-title">Otras formas de ayudar</h2>
+            <p style="font-size: 0.9rem; margin-bottom: 20px; text-align: center;">La Universidad de Caldas ya cuenta con experiencias de donaciones a la medida que han permitido apoyar la permanencia estudiantil mediante aportes para arriendo, transporte, alimentación, fotocopias, hospedaje, pago de matrícula y sostenimiento básico. Demostrando que es posible articular diferentes formas de solidaridad con necesidades reales de los estudiantes</p>
+            
+            <div class="form-group">
+                <label for="mensaje-contacto">Cuéntanos cómo quieres sumarte</label>
+                <textarea id="mensaje-contacto" rows="4" placeholder="Ej: Donación de implementos, mobiliario, etc."></textarea>
+            </div>
+
+            <button class="btn-donar" style="background-color: var(--azul-claro);">CONTACTAR ASESOR</button>
+        </div>
+    </div>
+
+    <h2 class="section-title" style="margin-top: 60px;">Así transformamos tu apoyo</h2>
+    
+    <div class="accordion-container">
+        <div class="accordion-item">
+            <button class="accordion-header">1. Apoyo socioeconómico estudiantil <span>+</span></button>
+            <div class="accordion-content">
+                <div style="padding: 25px;">
+                    <p>Esta línea de donación tiene como propósito fortalecer las condiciones materiales mínimas que requieren los estudiantes para permanecer en la educación superior, avanzar en su proceso formativo y reducir los riesgos de deserción asociados a factores económicos.
+
+Los recursos serán orientados a iniciativas que contribuyan a la seguridad alimentaria, el acceso a apoyos básicos de bienestar y la continuidad académica de estudiantes en situación de vulnerabilidad socioeconómica. Esto incluye  apoyos para alimentación, auxilios de sostenimiento, transporte, materiales académicos u otros mecanismos que permitan disminuir barreras económicas que afectan la permanencia universitaria.
+
+La línea busca que ningún estudiante vea interrumpido su proyecto educativo por falta de condiciones básicas para asistir, permanecer y participar activamente en la vida académica. Su enfoque se centra en la equidad, la permanencia estudiantil y la garantía de oportunidades para quienes enfrentan mayores dificultades económicas.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <button class="accordion-header">2. Promoción de la salud mental <span>+</span></button>
+            <div class="accordion-content">
+                <div style="padding: 25px;">
+                    <p>Esta línea de donación está orientada a fortalecer las acciones de promoción, prevención, orientación y acompañamiento en salud mental dentro de la comunidad universitaria. Su objetivo es contribuir a la construcción de entornos protectores, seguros y respetuosos, que favorezcan el bienestar emocional, la convivencia y el cuidado colectivo.
+
+Esta línea reconoce que la salud mental es una condición fundamental para el aprendizaje, la permanencia académica y la vida universitaria. Por ello, promueve acciones que permitan identificar oportunamente situaciones de riesgo, prevenir conflictos, fortalecer vínculos comunitarios y consolidar una cultura institucional basada en el respeto, el cuidado y la corresponsabilidad.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <button class="accordion-header">3. Infraestructura y Residencias <span>+</span></button>
+            <div class="accordion-content">
+                <div style="padding: 25px;">
+                    <p>Esta línea de donación contribuye al  mejoramiento, mantenimiento, adecuación y dotación de espacios universitarios, con énfasis en las residencias universitarias, para garantizar condiciones dignas, seguras, funcionales y adecuadas para la vida académica y cotidiana de los estudiantes.
+
+Esta línea tiene como finalidad fortalecer las residencias universitarias como espacios esenciales para el bienestar, la permanencia y el desarrollo integral de los estudiantes. Su propósito es mejorar las condiciones de habitabilidad, seguridad, accesibilidad y funcionalidad de estos espacios, garantizando ambientes adecuados para el descanso, el estudio, la convivencia y la vida cotidiana. </p>
+                </div>
+            </div>
+
+
+    <h2 class="section-title">Reconocimiento para donantes</h2>
+    <p style="text-align: center; margin-bottom: 30px; max-width: 900px; margin-left: auto; margin-right: auto;">La Universidad de Caldas, a través de la Oficina de Bienestar Universitario, otorga reconocimientos no monetarios a las personas naturales, empresas, fundaciones u organizaciones que se vinculan al Plan Madrinas y Padrinos.</p>
+    
+    <ul class="reconocimientos-lista">
+        <li>Inclusión del logo/nombre del donante en el muro virtual de donantes</li>
+        <li>Agradecimiento en eventos institucionales relacionados con el proyecto financiado.</li>
+        <li>Certificado de donación emitido por la Universidad de Caldas</li>
+        <li>Invitación a evento de reconocimiento de donantes</li>
+    </ul>
+
+    <h3 class="section-title" style="margin-top: 40px; font-size: 1.5rem;">Insignias digitales de donación</h3>
+    
+    <div class="insignias-container">
+        <div class="insignia-card">
+            <img src="https://i.ibb.co/gLbG2tzL/1-1.png" alt="Semilla">
+            <span class="insignia-name">Semilla UDC</span>
+            <span class="insignia-value">DONACIÓN DE $100.000</span>
+        </div>
+        
+        <div class="insignia-card">
+            <img src="https://i.ibb.co/LDpJyPNy/2-1.png" alt="Aliado">
+            <span class="insignia-name">Aliado UDC</span>
+            <span class="insignia-value">DONACIÓN DE $500.000</span>
+        </div>
+        
+        <div class="insignia-card">
+            <img src="https://i.ibb.co/99xCNXck/3-3.png" alt="Transformador">
+            <span class="insignia-name">Transformador UDC</span>
+            <span class="insignia-value">DONACIÓN DE $1.000.000</span>
+        </div>
+    </div>
+        </div>
+    </div>
+
+    <div class="muro-donadores-final">
+        <h2 class="section-title">Nuestros Padrinos y Madrinas</h2>
+        <p>Agradecemos a quienes ya son parte del cambio en la Universidad de Caldas</p>
+        <div class="muro-grid">
+            <span class="donador-tag">Empresa X</span>
+            <span class="donador-tag">Fundación Solidaria</span>
+            <span class="donador-tag">Juan Pérez</span>
+            <span class="donador-tag">Familia Gómez</span>
+            <span class="donador-tag">Asociación Egresados</span>
+            <span class="donador-tag">Donante Anónimo</span>
+            <span class="donador-tag">Aliado Estratégico</span>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 2026 Universidad de Caldas - Bienestar Universitario<br>
+    Manizales, Caldas, Colombia</p>
+</footer>
+
+<script>
+    document.querySelectorAll('.accordion-header').forEach(button => {
+        button.addEventListener('click', () => {
+            const item = button.parentElement;
+            item.classList.toggle('active');
+            const span = button.querySelector('span');
+            span.textContent = item.classList.contains('active') ? '−' : '+';
+        });
+    });
+</script>
+
+</body>
+</html>
